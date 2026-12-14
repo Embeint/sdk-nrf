@@ -73,6 +73,14 @@ def export(upstream: pathlib.Path, output: pathlib.Path):
     tree_replace(upstream, output, ["subsys", "bluetooth", "controller"])
     tree_replace(upstream, output, ["subsys", "bluetooth", "host_extensions"])
     tree_replace(upstream, output, ["subsys", "mpsl"])
+    # CRACEN PKE/IKG register definitions and microcode, for the Infuse-IoT IKG driver
+    cracen = ["subsys", "nrf_security", "src", "drivers", "cracen"]
+    silexpk_hw = cracen + ["silexpk", "target", "hw"]
+    for header in ["regs_addr.h", "regs_commands.h", "op_slots.h"]:
+        file_replace(upstream, output, silexpk_hw + ["ba414", header])
+    for header in ["regs_addr.h", "regs_commands.h"]:
+        file_replace(upstream, output, silexpk_hw + ["ik", header])
+    file_replace(upstream, output, cracen + ["common", "src", "cracen", "hardware", "microcode_binary.h"])
     file_replace(upstream, output, ["cmake", "version.cmake"])
     file_replace(upstream, output, ["VERSION"])
 
